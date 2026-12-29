@@ -1,0 +1,12 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dataCurta } from '../dados';
+interface Props { texto: CollectionEntry<'blog'>; nivel?: 'h2' | 'h3' }
+const { texto, nivel: Titulo = 'h3' } = Astro.props;
+const { titulo, resumo, data, assunto } = texto.data;
+---
+<article class="texto" data-assunto={assunto}>
+  <time class="pequeno suave" datetime={data.toISOString().slice(0, 10)}>{dataCurta(data)}</time>
+  <div><Titulo><a href={`/blog/${texto.id}/`}>{titulo}</a></Titulo><p>{resumo}</p></div>
+  <p class="pequeno cor">{assunto}</p>
+</article>

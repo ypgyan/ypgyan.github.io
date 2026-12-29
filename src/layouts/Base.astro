@@ -1,0 +1,50 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
+import '../styles/site.css';
+import { LINKEDIN, GITHUB } from '../dados';
+
+interface Props { titulo?: string; descricao: string; tipo?: 'website' | 'article' }
+const { titulo, descricao, tipo = 'website' } = Astro.props;
+const nome = titulo ? `${titulo} | Yan Gonçalves` : 'Yan Gonçalves, Tech Lead';
+const endereco = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{nome}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#0e1614" />
+    <link rel="canonical" href={endereco} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Yan Gonçalves" href="/rss.xml" />
+    <meta property="og:title" content={nome} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:url" content={endereco} />
+    <meta property="og:locale" content="pt_BR" />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="area">
+      <header class="topo">
+        <a class="marca" href="/" aria-label="Yan Gonçalves, início">yan<span>/</span>gonçalves</a>
+        <nav aria-label="Principal">
+          <a href="/#historia">História</a>
+          <a href="/#projetos">Projetos</a>
+          <a href="/blog/">Blog</a>
+          <a class="fale" href={LINKEDIN}>Fale comigo</a>
+        </nav>
+      </header>
+      <main id="conteudo"><slot /></main>
+      <footer class="rodape">
+        <span>Yan Gonçalves, Vila Velha, ES</span>
+        <div><a href={LINKEDIN}>LinkedIn</a><a href={GITHUB}>GitHub</a></div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinhaTexto from '../../components/LinhaTexto.astro';
+import { textos } from '../../textos';
+const posts = await textos();
+const intro = 'Escrevo sobre assuntos diversos de tecnologia, do código à carreira.';
+const assuntos = ['Código', 'Infraestrutura', 'IA', 'Carreira'].filter((a) => posts.some((t) => t.data.assunto === a));
+---
+<Base titulo="Blog" descricao={intro}>
+  <div class="pagina">
+    <h1 class="titulo">Blog</h1>
+    <p class="intro">{intro}</p>
+    {assuntos.length > 1 && (
+      <div class="filtros" role="group" aria-label="Filtrar por assunto" hidden>
+        {['Todos', ...assuntos].map((a, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{a}</button>)}
+      </div>
+    )}
+    <div class="lista">{posts.map((t) => <LinhaTexto texto={t} nivel="h2" />)}</div>
+  </div>
+</Base>
+<script>
+  const grupo = document.querySelector<HTMLElement>('.filtros');
+  if (grupo) {
+    const botoes = [...grupo.querySelectorAll('button')];
+    grupo.hidden = false;
+    grupo.addEventListener('click', (e) => {
+      const botao = (e.target as HTMLElement).closest('button');
+      if (!botao) return;
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b === botao)));
+      const assunto = botao.textContent;
+      document.querySelectorAll<HTMLElement>('[data-assunto]').forEach((t) => {
+        t.hidden = assunto !== 'Todos' && t.dataset.assunto !== assunto;
+      });
+    });
+  }
+</script>
