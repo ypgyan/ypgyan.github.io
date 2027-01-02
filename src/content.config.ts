@@ -21,6 +21,7 @@ const projetos = defineCollection({
     resumo: z.string(),
     situacao: z.string(),
     ordem: z.number(),
+    link: z.url().optional(),
     // Só projetos com pagina: true ganham página própria e destaque no início.
     pagina: z.boolean().default(false),
     linha: z.string().optional(),

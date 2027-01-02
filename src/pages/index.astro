@@ -41,7 +41,7 @@ const simples = todos.filter((p) => !p.data.pagina);
       </article>
     ))}
     {simples.map((p) => (
-      <article class="simples"><h3>{p.data.nome}</h3><p>{p.data.resumo}</p><p class="pequeno cor">{p.data.situacao}</p></article>
+      <article class="simples"><h3>{p.data.link ? <a href={p.data.link} style="text-decoration: underline; text-underline-offset: 4px">{p.data.nome}</a> : p.data.nome}</h3><p>{p.data.resumo}</p><p class="pequeno cor">{p.data.situacao}</p></article>
     ))}
   </section>
   {posts.length > 0 && (
